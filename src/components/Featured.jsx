@@ -1,6 +1,6 @@
 import React from "react";
 import Book from "./Book";
-import BestBooks from "./ui/BestBooks";
+import BestBooks from "../../srcfolder/components/ui/BestBooks";
 
 const Featured = () => {
   return (

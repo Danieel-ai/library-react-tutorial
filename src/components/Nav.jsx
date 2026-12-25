@@ -1,6 +1,12 @@
+import React from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import React from 'react';
-const Nav = () => {
+import LibraryLogo from "../assets/Library.svg";
+import { Link } from "react-router-dom";
+
+
+const Nav = ({ numberOfItems }) => {
+  
+
   return (
     <nav>
       <div className="nav__container">
@@ -24,7 +30,7 @@ const Nav = () => {
         </ul>
       </div>
     </nav>
-  );  
-}
+  );
+};
 
 export default Nav;
