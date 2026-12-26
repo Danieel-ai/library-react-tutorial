@@ -1,8 +1,8 @@
 import React from "react";
-import Book from "./Book";
-import { books } from "../data";
+import { books } from '../data'
+import Book from ".//Book";
 
-const Features = () => {
+const Discounted = () => {
   return (
     <section id="recent">
       <div className="container">
@@ -12,12 +12,11 @@ const Features = () => {
           </h2>
           <div className="books">
             {books
-              .slice()
-              .filter(book => book.salePrice > 0)
-              .slice(0, 8)
-              .map((book) => (
-                <Book book={book} key={book.id} />
-              ))}
+            .filter(book => book.salePrice > 0)
+            .slice(0, 8)
+            .map((book) => (
+              <Book book={book} key={book.id} />
+            ))}
           </div>
         </div>
       </div>
@@ -25,4 +24,4 @@ const Features = () => {
   );
 };
 
-export default Features;
+export default Discounted;

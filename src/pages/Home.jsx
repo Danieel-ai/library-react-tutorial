@@ -1,20 +1,19 @@
 import React from "react";
+import Discounted from "../components/Discounted";
+import Featured from "../components/Featured";
 import Landing from "../components/Landing";
 import Highlights from "../components/Highlights";
-import Features from "../components/Featured";
-import CheapestBooks from "../components/CheapestBooks";
 import Explore from "../components/Explore";
 
 const Home = () => {
   return (
     <>
       <Landing />
-      <main>
-        <Highlights />
-        <Features />
-        <CheapestBooks />
-        <Explore />
-      </main>
+      <Highlights />
+      <Featured />
+      <Discounted />
+      <Explore />
+      
     </>
   );
 };
