@@ -21,12 +21,12 @@ const Books = ({books: initialBooks }) => {
               (a.salePrice || a.originalPrice)
             )
           );
-    }
-    
+        }
+        if (filter === 'RATING') {
+          setBooks(books.slice().sort((a, b) => b.rating - a.rating));
+        }
   }
-  function filterBooks(filter) {
-    console.log(filter)
-  }
+  
   return (
     <div id="books__body">
       <main id="books__main">
@@ -44,7 +44,7 @@ const Books = ({books: initialBooks }) => {
               </div>
               <div className="books">
                 {books.map((book) => (
-                  <book book={book} key={book.id} />
+                  <Book book={book} key={book.id} />
                 ))}
               </div>
             </div>
