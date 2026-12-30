@@ -11,11 +11,11 @@ const Book = ({ book}) => {
   useEffect(() => {
     mountedRef.current = true;
     const image = new Image();
-    let timeoutId;
+     
 
     image.src = book.url;
     image.onload = () => {
-      timeoutId = setTimeout(() => {
+      setTimeout(() => {
         if (mountedRef.current) {
           setImg(image);
         }
