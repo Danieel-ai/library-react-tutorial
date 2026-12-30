@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import Rating from "./ui/Ratings";
 import Price from "./ui/Price";
@@ -10,10 +10,13 @@ const Book = ({ book}) => {
   const mountedRef = useRef(true);
   
   useEffect(() => {
+    mountedRef.current = true;
     const image = new Image();
+    let timeoutId;
+
     image.src = book.url;
     image.onload = () => {
-      setTimeout(() => {
+      timeoutId = setTimeout(() => {
         if (mountedRef.current) {
           setImg(image);
         }
@@ -51,7 +54,7 @@ const Book = ({ book}) => {
           </> 
          ) : (
            <>  
-            <div className="book__img--skeleton">
+            <div className="book__img--skeleton"></div>
             <div className="skeleton book__title--skeleton"></div>
             <div className="skeleton book__rating--skeleton"></div>
             <div className="skeleton book__price--skeleton"></div>
